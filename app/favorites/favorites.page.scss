@@ -1,0 +1,142 @@
+ion-header {
+  --background: var(--ion-color-surface, #ffffff);
+  --color: var(--ion-text-color, #222);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: background-color 0.3s ease;
+}
+
+ion-title {
+  text-transform: capitalize;
+  font-weight: 600;
+  color: var(--ion-color-primary, #4fc3f7);
+}
+
+ion-back-button {
+  --color: var(--ion-color-primary, #4fc3f7);
+  --icon-color: var(--ion-color-primary, #4fc3f7);
+  transition: transform 0.25s ease, filter 0.25s ease;
+
+  &:hover {
+    transform: translateX(-2px);
+    filter: drop-shadow(0 0 6px rgba(79, 195, 247, 0.4));
+  }
+}
+
+ion-content {
+  --background: var(--ion-background-color, #f9f9f9);
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+ion-card {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(79, 195, 247, 0.15);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(79, 195, 247, 0.25);
+  }
+
+  img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  ion-card-header {
+    padding: 14px 16px;
+  }
+
+  ion-card-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ion-text-color, #222);
+    margin-bottom: 6px;
+  }
+
+  ion-card-subtitle {
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+    color: var(--ion-color-medium);
+
+    ion-icon {
+      margin-right: 6px;
+      font-size: 18px;
+    }
+  }
+}
+
+.ion-text-center {
+  p {
+    color: var(--ion-color-medium);
+    margin-bottom: 16px;
+  }
+
+  ion-button {
+    --background: #4fc3f7;
+    --background-hover: #03a9f4;
+    --border-radius: 12px;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:host-context(.dark) {
+  ion-header {
+    --background: #121212;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  ion-content {
+    --background: #1e1e1e;
+  }
+
+  ion-card {
+    background: #2a2a2a;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+
+    &:hover {
+      box-shadow: 0 5px 14px rgba(79, 195, 247, 0.2);
+    }
+
+    ion-card-title {
+      color: #e0f7fa;
+    }
+
+    ion-card-subtitle {
+      color: #b0bec5;
+    }
+  }
+
+  ion-back-button {
+    --color: #4fc3f7;
+    transition: transform 0.25s ease, filter 0.25s ease;
+
+    &:hover {
+      transform: translateX(-2px);
+      filter: drop-shadow(0 0 6px rgba(79, 195, 247, 0.4));
+    }
+  }
+
+  .ion-text-center p {
+    color: #b0bec5;
+  }
+}

@@ -1,0 +1,68 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Buat Berita Baru</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="stacked">Judul Berita</ion-label>
+        <ion-input
+          [(ngModel)]="judul"
+          type="text"
+          placeholder="Masukkan judul menarik"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked"
+          >Pilih Kategori (Bisa Pilih Banyak)</ion-label
+        >
+        <ion-select
+          [(ngModel)]="idsKategoriTerpilih"
+          placeholder="Pilih Kategori"
+          multiple="true"
+          cancelText="Batal"
+          okText="Pilih"
+        >
+          <ion-select-option *ngFor="let k of daftarKategori" [value]="k.id">
+            {{ k.nama }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">URL Foto Berita (Link Gambar)</ion-label>
+        <ion-input
+          [(ngModel)]="fotoUrl"
+          type="url"
+          placeholder="https://..."
+        ></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Konten Berita</ion-label>
+        <ion-textarea
+          [(ngModel)]="isi"
+          rows="10"
+          placeholder="Tuliskan isi berita di sini..."
+        ></ion-textarea>
+      </ion-item>
+
+      <ion-button
+        expand="block"
+        (click)="simpanBerita()"
+        class="ion-margin-top"
+        [disabled]="!judul || !idsKategoriTerpilih || idsKategoriTerpilih.length === 0"
+      >
+        <ion-icon name="cloud-upload-outline" slot="start"></ion-icon>
+        Publikasikan Berita
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

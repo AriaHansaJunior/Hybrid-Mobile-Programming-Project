@@ -1,0 +1,40 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Manajemen Berita</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h3 class="ion-margin-bottom">Berita oleh: {{ namaUser }}</h3>
+
+  <ion-list>
+    <ion-item *ngIf="beritaSaya.length === 0">
+      <ion-label>Anda belum pernah mempublikasikan berita.</ion-label>
+    </ion-item>
+
+    <ion-item-sliding *ngFor="let b of beritaSaya">
+      <ion-item>
+        <ion-thumbnail slot="start">
+          <img [src]="b.foto" />
+        </ion-thumbnail>
+        <ion-label>
+          <h2>{{ b.judul }}</h2>
+          <p>Rating: {{ (b.rating?.length > 0) ? "Ada" : "Belum ada" }}</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="hapusBerita(b.id)">
+          <ion-icon slot="icon-only" name="trash"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <p class="ion-padding-start" style="font-size: 0.8em; color: gray">
+    *Geser ke kiri pada berita untuk menghapus
+  </p>
+</ion-content>

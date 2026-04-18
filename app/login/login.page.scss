@@ -1,0 +1,49 @@
+ion-content {
+  --background: var(--ion-background-color);
+  padding: 16px;
+}
+
+ion-card {
+  width: 100%;
+  max-width: 100%;
+  margin: 200px auto;
+  background: black;
+  border-radius: 16px;
+  border: 1px solid rgba(79, 195, 247, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  color: var(--ion-text-color);
+}
+
+ion-card-title {
+  color: var(--ion-color-primary);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+ion-item {
+  --background: transparent;
+  --color: var(--ion-text-color);
+  --highlight-color-focused: var(--ion-color-primary);
+}
+
+ion-input {
+  color: var(--ion-text-color);
+}
+
+ion-button {
+  margin-top: 10px;
+  font-weight: bold;
+  --border-radius: 8px;
+}
+
+ion-button:first-of-type {
+  --background: var(--ion-color-primary);
+  --color: white;
+}
+
+ion-button[fill="outline"] {
+  --color: var(--ion-color-primary);
+  --border-color: var(--ion-color-primary);
+}

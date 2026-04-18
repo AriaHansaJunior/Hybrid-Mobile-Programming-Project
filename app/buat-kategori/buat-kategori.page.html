@@ -1,0 +1,44 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>buat-kategori</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header>
+    <ion-toolbar color="primary">
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+      </ion-buttons>
+      <ion-title>Buat Master Kategori</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="ion-padding">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Tambah Kategori Baru</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-item>
+          <ion-label position="floating">Nama Kategori</ion-label>
+          <ion-input
+            type="text"
+            [(ngModel)]="namaKategori"
+            placeholder="Contoh: Politik, Hiburan"
+          ></ion-input>
+        </ion-item>
+
+        <ion-button
+          expand="block"
+          (click)="simpanKategori()"
+          class="ion-margin-top"
+        >
+          <ion-icon name="save-outline" slot="start"></ion-icon>
+          Simpan Kategori
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </ion-content>
+</ion-content>

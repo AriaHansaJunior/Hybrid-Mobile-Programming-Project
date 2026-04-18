@@ -1,0 +1,116 @@
+:host {
+  --ion-background-color: #121212;
+  --ion-text-color: #e5e5e5;
+  --ion-toolbar-background: #1f1f1f;
+  --ion-toolbar-color: #ffffff;
+  --ion-item-background: transparent;
+  --ion-color-primary: #4fc3f7;
+  --ion-color-surface: #1e1e1e;
+  --ion-color-text: #e5e5e5;
+}
+
+ion-toolbar {
+  background: var(--ion-toolbar-background);
+  color: var(--ion-toolbar-color);
+  transition: background 0.3s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+ion-title {
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+ion-searchbar {
+  --background: var(--ion-color-surface);
+  --color: var(--ion-color-text);
+  --placeholder-color: #9e9e9e;
+  --icon-color: var(--ion-color-primary);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  margin: 8px 12px;
+
+  &:focus-within {
+    box-shadow: 0 0 14px rgba(79, 195, 247, 0.35);
+    transform: translateY(-1px);
+  }
+}
+
+ion-list {
+  background: transparent;
+  padding: 8px 12px;
+}
+
+ion-item {
+  --background: rgba(255, 255, 255, 0.03);
+  --border-radius: 12px;
+  --min-height: 50px;
+  margin-bottom: 8px;
+  color: var(--ion-text-color);
+  transition: transform 0.25s ease, background 0.25s ease;
+  animation: fadeInUp 0.6s ease forwards;
+  opacity: 0;
+  transform: translateY(10px);
+
+  ion-label {
+    font-size: 1rem;
+  }
+
+  &:hover {
+    background: rgba(79, 195, 247, 0.15);
+    transform: scale(1.02);
+  }
+}
+
+.ion-padding {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :host {
+    --ion-background-color: #f4f4f4;
+    --ion-text-color: #222;
+    --ion-toolbar-background: #ffffff;
+    --ion-toolbar-color: #000000;
+    --ion-color-surface: #ffffff;
+    --ion-color-text: #000000;
+    --ion-color-primary: #4fc3f7;
+  }
+
+  ion-item {
+    --background: rgba(0, 0, 0, 0.04);
+  }
+
+  ion-searchbar {
+    box-shadow: none;
+    &:focus-within {
+      box-shadow: 0 0 12px rgba(79, 195, 247, 0.25);
+      transform: translateY(-1px);
+    }
+  }
+}

@@ -1,0 +1,91 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+}
+
+.berita-card {
+  width: 100%;
+  max-width: 900px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  margin-bottom: 24px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  overflow: hidden;
+  backdrop-filter: blur(4px);
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    background: rgba(79, 195, 247, 0.08);
+  }
+}
+
+.berita-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-bottom: 2px solid rgba(79, 195, 247, 0.25);
+}
+
+.berita-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  color: var(--ion-text-color);
+}
+
+.berita-judul {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0;
+  color: white;
+}
+
+.berita-kategori {
+  background: rgba(79, 195, 247, 0.15);
+  color: var(--ion-color-primary);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 4px 10px;
+  border-radius: 50px;
+  display: inline-block;
+  align-self: flex-start;
+}
+
+.berita-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffd740;
+  font-weight: 600;
+  font-size: 1rem;
+
+  ion-icon {
+    font-size: 1.2rem;
+    transition: transform 0.2s ease;
+  }
+
+  ion-icon:hover {
+    transform: scale(1.2);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .berita-card {
+    background: rgba(0, 0, 0, 0.03);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .berita-judul {
+    color: var(--ion-color-primary);
+  }
+
+  .berita-kategori {
+    background: rgba(79, 195, 247, 0.15);
+    color: var(--ion-color-primary);
+  }
+}

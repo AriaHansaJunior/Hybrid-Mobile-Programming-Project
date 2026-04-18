@@ -1,0 +1,209 @@
+:host {
+  --ion-background-color: #121212;
+  --ion-text-color: #e5e5e5;
+  --ion-toolbar-background: #1f1f1f;
+  --ion-toolbar-color: #ffffff;
+  --ion-color-primary: #4fc3f7;
+  --ion-color-step-50: #2a2a2a;
+}
+
+ion-content {
+  background: var(--ion-background-color);
+  color: var(--ion-text-color);
+  font-family: "Inter", sans-serif;
+}
+
+.judul-berita {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--ion-color-primary);
+  text-align: center;
+  animation: fadeInDown 0.6s ease-out;
+}
+
+.info-kategori {
+  background: rgba(79, 195, 247, 0.15);
+  color: var(--ion-color-primary);
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  text-align: center;
+  animation: fadeIn 0.8s ease-in;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.gambar-utama {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  margin-bottom: 12px;
+  animation: fadeIn 0.6s ease-in;
+}
+
+.favorit-container {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.isi-berita {
+  line-height: 1.7;
+  font-size: 1rem;
+  text-align: justify;
+  padding: 0 6px;
+  color: var(--ion-text-color);
+  animation: fadeIn 1s ease;
+}
+
+ion-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  margin: 16px 0;
+  backdrop-filter: blur(4px);
+  transition: transform 0.3s ease, background 0.3s ease;
+  animation: fadeInUp 0.6s ease forwards;
+  transform: translateY(10px);
+  opacity: 0;
+}
+
+ion-card:hover {
+  background: rgba(79, 195, 247, 0.1);
+  transform: scale(1.01);
+}
+
+ion-card-header {
+  text-align: center;
+  padding-top: 20px;
+}
+
+ion-card-title {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.info-rating {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ffd740;
+  gap: 6px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 24px;
+}
+
+.rating-bintang {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.rating-label {
+  margin-right: 16px;
+  font-size: 16px;
+}
+
+.rating-bintang ion-icon {
+  color: #ffd740;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.rating-bintang ion-icon:hover {
+  transform: scale(1.2);
+}
+
+.komentar-textarea {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  color: var(--ion-text-color);
+  margin-bottom: 20px;
+}
+
+.komentar-list {
+  margin-top: 24px;
+}
+
+.komentar-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  animation: fadeInUp 0.6s ease;
+}
+
+.komentar-header {
+  font-weight: 600;
+  color: var(--ion-color-primary);
+  margin-bottom: 4px;
+}
+
+.komentar-isi {
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.komentar-empty {
+  text-align: center;
+  color: gray;
+  margin-top: 10px;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :host {
+    --ion-background-color: #f4f4f4;
+    --ion-text-color: #1a1a1a;
+    --ion-toolbar-background: #ffffff;
+    --ion-toolbar-color: #000000;
+    --ion-color-primary: #4fc3f7;
+  }
+
+  ion-card {
+    background: rgba(0, 0, 0, 0.03);
+  }
+
+  .komentar-item {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  .info-kategori {
+    background: rgba(79, 195, 247, 0.15);
+  }
+}

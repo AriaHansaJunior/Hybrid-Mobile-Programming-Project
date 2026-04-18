@@ -1,0 +1,39 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title class="ion-text-center">Login</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="floating">Email</ion-label>
+        <ion-input
+          placeholder="Masukkan Email"
+          [(ngModel)]="email"
+          type="email"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Password</ion-label>
+        <ion-input
+          placeholder="Masukkan Password"
+          [(ngModel)]="password"
+          type="password"
+        ></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" (click)="login()"> Login </ion-button>
+
+      <ion-button expand="block" fill="outline" routerLink="/register">
+        Register
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

@@ -1,0 +1,40 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>{{ judulHalaman }}</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button routerLink="/buat-berita">Tambah Berita</ion-button>
+      <ion-button routerLink="/cari-berita">
+        <ion-icon name="search-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="container">
+    <ion-item *ngIf="beritaTampil.length === 0" lines="none">
+      <ion-label class="ion-text-center"
+        >Belum ada berita di kategori ini.</ion-label
+      >
+    </ion-item>
+
+    <ion-card
+      *ngFor="let berita of beritaTampil"
+      [routerLink]="['/baca-berita', berita.id]"
+      button
+      class="berita-card"
+    >
+      <img [src]="berita.foto" class="berita-img" />
+
+      <ion-card-content class="berita-info">
+        <h3 class="berita-judul">{{ berita.judul }}</h3>
+
+        <div class="berita-rating">
+          <ion-icon name="star" color="warning"></ion-icon>
+          <span>{{ getRatingAvg(berita.rating) | number:'1.1-1' }}</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

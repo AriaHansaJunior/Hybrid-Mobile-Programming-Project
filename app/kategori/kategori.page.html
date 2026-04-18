@@ -1,0 +1,79 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Category</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button routerLink="/buat-kategori" color="primary">
+        <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+        Tambah
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Category</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-grid>
+    <ion-row *ngFor="let baris of chunkArray(kategoris, 2)">
+      <ion-col
+        *ngFor="let kategori of baris"
+        (click)="bukaKategori(kategori.id, kategori.nama)"
+      >
+        <ion-card
+          button="true"
+          style="text-align: center; margin: 8px; height: 100%"
+        >
+          <div class="image-container" style="padding: 10px">
+            <ion-img
+              *ngIf="kategori.foto"
+              [src]="kategori.foto"
+              style="
+                width: 80px;
+                height: 80px;
+                margin: auto;
+                object-fit: cover;
+                border-radius: 8px;
+              "
+            ></ion-img>
+
+            <div
+              *ngIf="!kategori.foto"
+              style="
+                width: 80px;
+                height: 80px;
+                margin: auto;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #f0f0f0;
+                border-radius: 8px;
+              "
+            >
+              <ion-icon
+                [name]="kategori.icon || 'newspaper-outline'"
+                style="font-size: 40px; color: #3880ff"
+              ></ion-icon>
+            </div>
+          </div>
+
+          <ion-card-header>
+            <ion-card-title style="font-size: 16px"
+              >{{ kategori.nama }}</ion-card-title
+            >
+          </ion-card-header>
+
+          <ion-card-content>
+            <p style="font-size: 12px; color: gray; line-height: 1.2">
+              {{ kategori.deskripsi || kategori.nama }}
+            </p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

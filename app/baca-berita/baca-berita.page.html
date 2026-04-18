@@ -1,0 +1,251 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Baca Berita</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleFavorite()">
+        <ion-icon
+          slot="icon-only"
+          [name]="isCurrentlyFavorite ? 'heart' : 'heart-outline'"
+          [color]="isCurrentlyFavorite ? 'light' : 'light'"
+        >
+        </ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div *ngIf="beritaDetail" class="ion-padding">
+    <h1
+      class="judul-berita"
+      style="font-weight: bold; font-size: 1.5rem; margin-bottom: 15px"
+    >
+      {{ beritaDetail.judul }}
+    </h1>
+
+    <div style="text-align: center; margin-bottom: 15px">
+      <img
+        [src]="beritaDetail.foto"
+        [alt]="beritaDetail.judul"
+        style="
+          width: 100%;
+          border-radius: 12px;
+          object-fit: cover;
+          max-height: 250px;
+        "
+      />
+    </div>
+
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      "
+    >
+      <ion-badge color="secondary">{{ namaKategori }}</ion-badge>
+      <div style="font-size: 0.8rem; color: gray">
+        <ion-icon name="heart" color="danger"></ion-icon>
+        <b>{{ favoriteCount }}</b> orang menyukai ini
+      </div>
+    </div>
+
+    <ion-button
+      (click)="toggleFavorite()"
+      expand="block"
+      [fill]="isCurrentlyFavorite ? 'solid' : 'outline'"
+      [color]="isCurrentlyFavorite ? 'danger' : 'medium'"
+      style="margin-bottom: 20px"
+    >
+      <ion-icon
+        slot="start"
+        [name]="isCurrentlyFavorite ? 'heart' : 'heart-outline'"
+      ></ion-icon>
+      {{ isCurrentlyFavorite ? 'Hapus dari Favorit' : 'Simpan ke Favorit' }}
+    </ion-button>
+
+    <p
+      class="isi-berita"
+      style="
+        line-height: 1.6;
+        text-align: justify;
+        font-size: 1.05rem;
+        color: #444;
+      "
+    >
+      {{ beritaDetail.isi }}
+    </p>
+
+    <hr style="margin: 30px 0; border: 0; border-top: 1px solid #eee" />
+
+    <ion-card
+      style="
+        margin: 0 0 20px 0;
+        box-shadow: none;
+        border: 1px solid #eee;
+        border-radius: 12px;
+      "
+    >
+      <ion-card-header>
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+          "
+        >
+          <ion-icon
+            name="star"
+            color="warning"
+            style="font-size: 1.5rem"
+          ></ion-icon>
+          <span style="font-size: 1.2rem; font-weight: bold">
+            {{ getRatingAvg(beritaDetail.rating) | number: '1.1-1' }} / 5.0
+          </span>
+        </div>
+        <ion-card-title style="font-size: 1rem"
+          >Beri Rating Berita Ini</ion-card-title
+        >
+      </ion-card-header>
+
+      <ion-card-content>
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+          "
+        >
+          <ion-icon
+            *ngFor="let star of [1, 2, 3, 4, 5]"
+            [name]="star <= userRating ? 'star' : 'star-outline'"
+            (click)="userRating = star"
+            style="font-size: 2.5rem; color: #ffce00"
+          >
+          </ion-icon>
+        </div>
+        <ion-button
+          (click)="submitRating()"
+          color="warning"
+          expand="block"
+          [disabled]="userRating === 0"
+        >
+          Kirim Rating
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <h3 style="font-weight: bold; margin-bottom: 15px">
+      Komentar ({{ daftarKomentar.length }})
+    </h3>
+
+    <ion-item
+      counter="true"
+      style="border: 1px solid #eee; border-radius: 8px; margin-bottom: 10px"
+    >
+      <ion-textarea
+        [(ngModel)]="newComment"
+        placeholder="Tulis pendapat Anda..."
+        rows="3"
+        maxlength="200"
+      ></ion-textarea>
+    </ion-item>
+    <ion-button
+      (click)="addComment()"
+      expand="block"
+      [disabled]="!newComment.trim()"
+      style="margin-bottom: 25px"
+    >
+      Kirim Komentar
+    </ion-button>
+
+    <div class="komentar-list">
+      <div
+        *ngFor="let komentar of daftarKomentar"
+        style="
+          margin-bottom: 20px;
+          border-bottom: 1px solid #f4f4f4;
+          padding-bottom: 15px;
+        "
+      >
+        <div style="font-weight: bold; color: #333">
+          {{ komentar.namaUser }}
+        </div>
+        <div style="margin: 5px 0; color: #555">{{ komentar.isi }}</div>
+
+        <ion-button
+          size="small"
+          fill="clear"
+          (click)="startReply(komentar.id!)"
+          style="height: 20px; font-size: 0.75rem"
+        >
+          <ion-icon name="arrow-undo-outline" slot="start"></ion-icon> Balas
+        </ion-button>
+
+        <div
+          *ngIf="replyTargetId === komentar.id"
+          style="margin: 10px 0 10px 20px"
+        >
+          <ion-item
+            style="
+              border: 1px solid #ddd;
+              border-radius: 8px;
+              --padding-start: 10px;
+            "
+          >
+            <ion-textarea
+              [(ngModel)]="replyText"
+              placeholder="Tulis balasan..."
+              rows="2"
+            ></ion-textarea>
+          </ion-item>
+          <div style="display: flex; gap: 8px; margin-top: 8px">
+            <ion-button size="small" (click)="submitReply(komentar)"
+              >Kirim</ion-button
+            >
+            <ion-button
+              size="small"
+              fill="outline"
+              color="medium"
+              (click)="cancelReply()"
+              >Batal</ion-button
+            >
+          </div>
+        </div>
+
+        <div
+          *ngIf="komentar.replies && komentar.replies.length > 0"
+          style="margin-left: 25px; margin-top: 10px"
+        >
+          <div
+            *ngFor="let rep of komentar.replies"
+            style="
+              border-left: 3px solid #eee;
+              padding-left: 12px;
+              margin-bottom: 10px;
+            "
+          >
+            <div style="font-weight: bold; font-size: 0.9rem">
+              {{ rep.user }}
+            </div>
+            <div style="font-size: 0.9rem; color: #666">{{ rep.text }}</div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        *ngIf="daftarKomentar.length === 0"
+        style="text-align: center; color: gray; padding: 20px"
+      >
+        Belum ada komentar. Jadilah yang pertama!
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,36 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>cari-berita</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      [(ngModel)]="searchQ"
+      (ionInput)="cariBerita()"
+      placeholder="Apa yang kamu cari?"
+    >
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">cari-berita</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  <ion-list>
+    <ion-item
+      *ngFor="let berita of hasil"
+      [routerLink]="['/baca-berita', berita.id]"
+    >
+      <ion-label>{{ berita.judul }}</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <div *ngIf="hasil.length === 0 && searchQ.length > 0" class="ion-padding">
+    Berita tidak ditemukan.
+  </div>
+</ion-content>
